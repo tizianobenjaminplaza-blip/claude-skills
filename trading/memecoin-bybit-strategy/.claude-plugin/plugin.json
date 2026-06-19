@@ -1,0 +1,13 @@
+{
+  "name": "memecoin-bybit-strategy",
+  "description": "Decision-support workflow for the memecoin-breakout play on Bybit perpetuals. Three stdlib-only tools: a public read-only volume screener (rank meme symbols by rising 24h turnover, fixture fallback when network is blocked), a deterministic GO/NO-GO breakout validator (hard gates: close-above-level, volume >= 1.5x, R:R >= 2.0), and a fixed-fractional position sizer enforcing a hard 1% risk cap with implied-leverage check. Human-in-the-loop by design: no API keys, no private endpoints, no order placement anywhere in the skill. Use when researching memecoin setups on Bybit, validating a breakout before a manual entry, or sizing a trade to a fixed risk budget.",
+  "version": "1.0.0",
+  "author": {
+    "name": "claude-skills",
+    "url": "https://github.com/tizianobenjaminplaza-blip/claude-skills"
+  },
+  "homepage": "https://github.com/tizianobenjaminplaza-blip/claude-skills/tree/main/trading/memecoin-bybit-strategy",
+  "repository": "https://github.com/tizianobenjaminplaza-blip/claude-skills",
+  "license": "MIT",
+  "skills": ["./skills/memecoin-bybit-strategy"]
+}
