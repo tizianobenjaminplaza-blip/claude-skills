@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 This is a **comprehensive skills library** for Claude AI and Claude Code - reusable, production-ready skill packages that bundle domain expertise, best practices, analysis tools, and strategic frameworks. The repository provides modular skills that teams can download and use directly in their workflows.
 
-**Current Scope:** 330 production-ready skills across 14 domains with ~451 Python automation tools, ~590 reference guides, 50+ agents (cs-* + 7 personas), and 81+ slash commands. **v2.8.0 (complete)** added 2 new top-level domains — **business-operations/** (7 internal-ops skills: orchestrator + process-mapper + vendor-management + capacity-planner + internal-comms + knowledge-ops + procurement-optimizer) and **commercial/** (8 per-deal-economics skills: orchestrator + pricing-strategist + deal-desk + partnerships-architect + channel-economics + commercial-policy + rfp-responder + commercial-forecaster) — with orchestrator skills using `context: fork` for chaining, Matt Pocock docs-anchored "Forcing-question library" in every SKILL.md, plus `/cs:grill-bizops` and `/cs:grill-commercial`. **v2.8.2** adds a productivity-shaped `handoff` skill (sibling to engineering/handoff) inspired by Matt Pocock — first-run setup with configurable save location, redaction linter, SessionStart + SessionEnd hooks, fidelity self-check, `--refresh` flag. **v2.8.1** upgraded the engineering role-skills (senior-fullstack / senior-frontend / senior-backend) with karpathy-coder + Matt Pocock decision engines + per-role forcing questions. v2.7.3 ports `alirezarezvani/aeo-box` — AEO (Answer Engine Optimization) skill into marketing-skill/ + security-guidance PreToolUse hook into engineering/. v2.7.0 added 13 Path-B skills across 3 top-level domains (productivity, marketing, research). v2.6.0 added 4 Matt Pocock-derived productivity skills.
+**Current Scope:** 335+ production-ready skills across 14 domains with ~455+ Python automation tools, ~595+ reference guides, 50+ agents (cs-* + 7 personas), and 85+ slash commands. **Post-v2.8.4 updates (June 2026):** Added **compliance-os** meta-orchestrator coordinating 9 compliance frameworks (ISO 27001, 13485, 42001, 14971, EU AI Act, EU MDR 745, GDPR, SOC 2, FDA QSR) with 4 stdlib Python tools for multi-framework overlap analysis. New distribution registries: `.claude/`, `.codex-plugin/`, `.gemini/`, `.hermes/`, `.vibe/` for cross-platform tool availability. **v2.8.4** shipped productivity/andreessen skill (market-first operator running Andreessen's 3x5-card + Anti-Todo daily routine). **v2.8.0 (complete)** added 2 new top-level domains — **business-operations/** (7 internal-ops skills) and **commercial/** (8 per-deal-economics skills) with orchestrator skills using `context: fork` for chaining. v2.7.3 ported AEO skill + security PreToolUse hook. v2.7.0 added 13 Path-B skills across productivity/marketing/research. v2.6.0 added 4 Matt Pocock-derived skills.
 
 **Key Distinction**: This is NOT a traditional application. It's a library of skill packages meant to be extracted and deployed by users into their own Claude workflows.
 
@@ -37,6 +37,7 @@ This repository uses **modular documentation**. For domain-specific guidance, se
 | **C-Level Advisory** | [c-level-advisor/CLAUDE.md](c-level-advisor/CLAUDE.md) | CEO/CTO strategic decision-making |
 | **Project Management** | [project-management/CLAUDE.md](project-management/CLAUDE.md) | Atlassian MCP, Jira/Confluence integration |
 | **RA/QM Compliance** | [ra-qm-team/CLAUDE.md](ra-qm-team/CLAUDE.md) | ISO 13485, MDR, FDA, GDPR, ISO 27001 compliance |
+| **Compliance OS** | [compliance-os/README.md](compliance-os/README.md) | Multi-framework compliance orchestration (ISO 27001, 13485, 42001, EU AI Act, GDPR, SOC 2, etc.) |
 | **Business & Growth** | [business-growth/CLAUDE.md](business-growth/CLAUDE.md) | Customer success, sales engineering, revenue operations |
 | **Finance** | [finance/CLAUDE.md](finance/CLAUDE.md) | Financial analysis, DCF valuation, budgeting, forecasting, SaaS metrics |
 | **Standards Library** | [standards/CLAUDE.md](standards/CLAUDE.md) | Communication, quality, git, security standards |
@@ -49,6 +50,12 @@ This repository uses **modular documentation**. For domain-specific guidance, se
 ```
 claude-code-skills/
 ├── .claude-plugin/            # Plugin registry (marketplace.json)
+├── .claude/                   # Claude Code configuration registry
+├── .codex/                    # OpenAI Codex plugin registry
+├── .codex-plugin/             # Codex marketplace distribution
+├── .gemini/                   # Google Gemini CLI registry
+├── .hermes/                   # Hermes Agent registry
+├── .vibe/                     # Mistral Vibe agent registry
 ├── agents/                    # 27 agents (20 cs-* + 7 personas)
 ├── commands/                  # 33 slash commands (changelog, tdd, saas-health, prd, code-to-prd, plugin-audit, sprint-plan, slo-design, etc.)
 ├── engineering-team/          # 32 core engineering skills + Playwright Pro + Self-Improving Agent + Security Suite
@@ -58,14 +65,23 @@ claude-code-skills/
 ├── c-level-advisor/           # 28 C-level advisory skills (10 roles + orchestration)
 ├── project-management/        # 9 PM skills + bundled Atlassian Remote MCP (.mcp.json)
 ├── ra-qm-team/                # 14 RA/QM compliance skills
+├── compliance-os/             # Multi-framework compliance orchestrator + 4 new iso/ai-act skills
+├── business-operations/       # 7 internal-ops skills (orchestrator, process-mapper, vendor-management, capacity-planner, internal-comms, knowledge-ops, procurement-optimizer)
+├── commercial/                # 8 per-deal-economics skills (orchestrator, pricing-strategist, deal-desk, partnerships-architect, channel-economics, commercial-policy, rfp-responder, commercial-forecaster)
 ├── business-growth/           # 5 business & growth skills + Python tools
 ├── finance/                   # 3 finance skills + Python tools
+├── productivity/              # 6 productivity skills (capture, email, reflect, handoff, andreessen + orchestrator)
+├── research/                  # 8 research skills (pulse, litreview, grants, dossier, patent, syllabus, notebooklm + orchestrator)
+├── marketing/                 # AEO skill (part of broader marketing expansion)
 ├── eval-workspace/            # Skill evaluation results (Tessl)
 ├── standards/                 # 5 standards library files
 ├── templates/                 # Reusable templates
 ├── docs/                      # MkDocs Material documentation site
-├── scripts/                   # Build scripts (docs generation)
-└── documentation/             # Implementation plans, sprints, delivery
+├── scripts/                   # Build scripts (docs generation, cross-platform sync)
+├── documentation/             # Implementation plans, sprints, delivery
+├── orchestration/             # Orchestration protocol documentation (persona/skill/task coordination)
+├── custom-gpt/                # Custom GPT agent specifications (ChatGPT integration reference)
+└── assets/                    # Shared skill assets and templates
 ```
 
 ### Skill Package Pattern
@@ -120,6 +136,31 @@ gh pr create --base dev --head feature/agents-{name}
 See [documentation/WORKFLOW.md](documentation/WORKFLOW.md) for complete workflow guide.
 See [standards/git/git-workflow-standards.md](standards/git/git-workflow-standards.md) for commit standards.
 
+## Reference Documentation
+
+### Orchestration Protocol
+
+See [orchestration/ORCHESTRATION.md](orchestration/ORCHESTRATION.md) for the lightweight pattern coordinating personas, skills, and task agents on complex multi-domain work. Documents:
+
+- How to select the right persona (identity + judgment + decision-making)
+- How to load skills for structured execution
+- Phase-based workflows with context handoff
+- Common patterns: solo sprint, multi-domain project, bottleneck resolution, incident response
+
+No framework required. No dependencies. Just structured prompting.
+
+### Custom GPT Agent Specs
+
+See [custom-gpt/README.md](custom-gpt/README.md) for specifications of 6 production Custom GPTs built on the Agent Skills library:
+- Solo Founder (architecture, GTM, hiring, fundraising)
+- SEO Audit Expert (technical SEO, on-page, content gap analysis)
+- Content Strategist (topic clusters, content calendar, distribution)
+- Growth Marketer (channel selection, budget allocation, funnel metrics)
+- Product Manager (RICE prioritization, roadmap planning, user research)
+- SaaS Health Monitor (unit economics, NRR/GRR, churn analysis)
+
+Each GPT packages domain-specific workflows into conversational interfaces. Free to use in ChatGPT — no setup, no API keys.
+
 ## Development Environment
 
 **No build system or test frameworks** - intentional design choice for portability.
@@ -137,18 +178,18 @@ See [standards/git/git-workflow-standards.md](standards/git/git-workflow-standar
 
 ## Current Version
 
-**Version:** v2.8.4 (released — productivity/andreessen v1.0)
+**Version:** v2.8.4+ (post-release updates, June 2026)
 
-**v2.8.3** shipped the Mistral Vibe cross-platform sync (`scripts/sync-vibe-skills.py`, `~/.vibe/skills/claude-skills/`) — bringing first-class tool support to 13 coding agents.
+**v2.8.4+ Highlights — compliance-os orchestrator + multi-platform registry expansion:**
 
-**v2.8.4 highlights — productivity/andreessen skill, Marc Andreessen-mode:**
+Recent commits (PRs #750+) added:
+- **compliance-os** — Meta-orchestrator for 9 compliance frameworks. 4 stdlib Python tools: `framework_selector`, `cross_framework_mapper`, `audit_simulator`, `evidence_pool_generator`. 4 in-depth references mapping overlaps between ISO 27001/13485/42001/14971, EU AI Act, MDR 745, GDPR, SOC 2, FDA QSR. 3 cs-* personas: `cs-compliance-officer`, `cs-aims-iso42001`, `cs-ai-act-compliance`. 3 slash commands: `/cs:compliance-readiness`, `/cs:aims-audit`, `/cs:ai-act-readiness`.
+- **Multi-platform registry expansion** — New distribution infrastructure: `.claude/` (Claude Code), `.codex-plugin/` (OpenAI Codex marketplace), `.gemini/` (Google Gemini CLI), `.hermes/` (Hermes Agent), `.vibe/` (Mistral Vibe). Cross-platform sync scripts keep registries in parity across all 5 platforms.
+- **code-reviewer refactor** — Universal + per-language rule structure. Java support added (`languages/java.md`). All 9 supported languages now have consistent section organization: Security / Async / Resource Management / Exception Handling / Performance / Idioms.
 
-New `productivity/andreessen/` plugin — the Andreessen-lens counterpart to a founder-operating-system plugin. A blunt, market-first operator that pressure-tests ventures/ideas/features/career-bets through Andreessen's documented frameworks (market > team > product; product/market fit is the only milestone; bias to build) and runs his 3x5-card + Anti-Todo daily routine.
+**v2.8.4** shipped the productivity/andreessen skill — market-first operator pressure-testing ventures through Andreessen's frameworks (market > team > product) with 3x5-card + Anti-Todo daily routine, 3 stdlib tools, 4 references, `/cs:andreessen` + `/cs:pmf-check` commands, 91.3/100 audit score.
 
-- **Runs on a fixed anti-sycophancy operating prompt** (user-supplied, preserved verbatim in `references/operating_prompt.md`): leads with the strongest counterargument, never validates premises, no disclaimers, no morals lectures, explicit confidence levels (high/moderate/low/unknown), never apologizes for disagreeing, no capitulation without new evidence. The user's second emphasis block is operationalized as a posture-mapping table so each instruction changes behavior rather than sitting as decoration.
-- **3 stdlib deterministic tools:** `market_first_evaluator.py` (market weighted 0.55, sub-4 market is a hard kill gate → BUILD-POUR-FUEL / MARKET-FIRST-DERISK / KILL-OR-REPICK-MARKET), `pmf_signal_scorer.py` (felt-signals + the Sean Ellis 40% gate, labeled as Ellis's not Andreessen's → BEFORE/APPROACHING/AFTER-PMF), `anti_todo_card.py` (3x5 card with enforced 3-5 cap + Anti-Todo log).
-- **4 references** (each citing 5-7 sources with explicit confidence levels on every Andreessen attribution, incl. the documented reversal of "don't keep a schedule"), **5 assets** (worked examples + fillable worksheet + blank card), `cs-andreessen` agent, `/cs:andreessen` + `/cs:pmf-check` commands.
-- **8-phase plugin audit:** PASS WITH WARNINGS → structure 91.3/EXCELLENT, quality 65.7 (after asset/example additions), scripts 3/3, security PASS (0 critical, 0 high). Marketplace 60 → 61 plugins; productivity domain 5 → 6 skills.
+**v2.8.3** shipped the Mistral Vibe cross-platform sync — bringing first-class tool support to 13 coding agents on `~/.vibe/skills/claude-skills/`.
 
 ---
 
@@ -416,6 +457,6 @@ This repository publishes skills to **ClawHub** (clawhub.com) as the distributio
 
 ---
 
-**Last Updated:** May 24, 2026
-**Version:** v2.8.4
-**Status:** 330 skills deployed across 14 domains, 61 marketplace plugins, docs site live
+**Last Updated:** June 20, 2026
+**Version:** v2.8.4+ (post-release, compliance-os orchestrator added)
+**Status:** 335+ skills deployed across 14 domains, 61 marketplace plugins, 5 cross-platform registries, docs site live
